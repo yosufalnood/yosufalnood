@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html data-bs-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Projects - Brand</title>
+    <script>
+        (function() {
+
+            // JavaScript snippet handling Dark/Light mode switching
+
+            const getStoredTheme = () => localStorage.getItem('theme');
+            const setStoredTheme = theme => localStorage.setItem('theme', theme);
+            const forcedTheme = document.documentElement.getAttribute('data-bss-forced-theme');
+
+            const getPreferredTheme = () => {
+
+                if (forcedTheme) return forcedTheme;
+
+                const storedTheme = getStoredTheme();
+                if (storedTheme) {
+                    return storedTheme;
+                }
+
+                const pageTheme = document.documentElement.getAttribute('data-bs-theme');
+
+                if (pageTheme) {
+                    return pageTheme;
+                }
+
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            const setTheme = theme => {
+                if (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-bs-theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-bs-theme', theme);
+                }
+            }
+
+            setTheme(getPreferredTheme());
+
+            const showActiveTheme = (theme, focus = false) => {
+                const themeSwitchers = [].slice.call(document.querySelectorAll('.theme-switcher'));
+
+                if (!themeSwitchers.length) return;
+
+                document.querySelectorAll('[data-bs-theme-value]').forEach(element => {
+                    element.classList.remove('active');
+                    element.setAttribute('aria-pressed', 'false');
+                });
+
+                for (const themeSwitcher of themeSwitchers) {
+
+                    const btnToActivate = themeSwitcher.querySelector('[data-bs-theme-value="' + theme + '"]');
+
+                    if (btnToActivate) {
+                        btnToActivate.classList.add('active');
+                        btnToActivate.setAttribute('aria-pressed', 'true');
+                    }
+                }
+            }
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                const storedTheme = getStoredTheme();
+                if (storedTheme !== 'light' && storedTheme !== 'dark') {
+                    setTheme(getPreferredTheme());
+                }
+            });
+
+            window.addEventListener('DOMContentLoaded', () => {
+                showActiveTheme(getPreferredTheme());
+
+                document.querySelectorAll('[data-bs-theme-value]')
+                    .forEach(toggle => {
+                        toggle.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const theme = toggle.getAttribute('data-bs-theme-value');
+                            setStoredTheme(theme);
+                            setTheme(theme);
+                            showActiveTheme(theme);
+                        })
+                    })
+            });
+        })();
+    </script>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cagliostro&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cairo&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/ionicons.min.css">
+    <link rel="stylesheet" href="assets/css/Lightbox-Gallery-baguetteBox.min.css">
+    <link rel="stylesheet" href="assets/css/pikaday.min.css">
+    <link rel="stylesheet" href="assets/css/Projects-Grid-images.css">
+    <link rel="stylesheet" href="assets/css/Responsive-YouTube-Video-Section-Dark-Centered.css">
+    <link rel="stylesheet" href="assets/css/Stats-icons.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top portfolio-navbar gradient navbar-dark" style="background: #ed7f2b;">
+        <div class="container"><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navbarNav"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button><img width="115" height="45" class="pb-0 ms-0 mt-0 mb-0" src="assets/img/logo-19.png">
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="theme-switcher dropdown"><a class="dropdown-toggle" aria-expanded="false" data-bs-toggle="dropdown" href="#"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-sun-fill mb-1">
+                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+                        </svg></a>
+                    <div class="dropdown-menu"><a class="dropdown-item d-flex align-items-center" href="#" data-bs-theme-value="light"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-sun-fill opacity-50 me-2">
+                                <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+                            </svg>Light</a><a class="dropdown-item d-flex align-items-center" href="#" data-bs-theme-value="dark"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-moon-stars-fill opacity-50 me-2">
+                                <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278"></path>
+                                <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+                            </svg>Dark</a><a class="dropdown-item d-flex align-items-center" href="#" data-bs-theme-value="auto"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-circle-half opacity-50 me-2">
+                                <path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"></path>
+                            </svg>Auto</a></div>
+                </div>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://wa.me/967774121095" style="font-family: Cairo, sans-serif;">تواصل معي</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects-grid-cards.html" style="font-family: Cairo, sans-serif;">أعمالي</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cv.html" style="font-family: Cairo, sans-serif;">CV</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html" style="font-weight: bold;font-family: Cairo, sans-serif;font-size: 20px;color: rgb(255,255,255);background: rgba(255,255,255,0);filter: brightness(200%);"><strong><span style="color: var(--bs-nav-link-hover-color);">الرئيسية</span></strong></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="page">
+        <section class="portfolio-block projects-cards">
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row mb-5">
+                        <div class="col-md-8 col-xl-6 text-center mx-auto">
+                            <h2 style="font-family: Cairo, sans-serif;">تصميم بوسترات وفلايرات</h2>
+                        </div>
+                    </div>
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/برشور%201.jpg"><img class="img-fluid" src="assets/img/البرشور-01.jpg"><img class="img-fluid" src="assets/img/5.2-01.jpg"><img class="img-fluid" src="assets/img/اعلان%20تاسع-01-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/Untitled-1-1.jpg"><img class="img-fluid" src="assets/img/برشور%20الدورات-01.jpg"><img class="img-fluid" src="assets/img/تاسع%203-01.jpg"><img class="img-fluid" src="assets/img/ثالث%20ثانوي.%202-02.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/5-01-1.jpg"><img class="img-fluid" src="assets/img/6-01.jpg"><img class="img-fluid" src="assets/img/تاسع%204-01.jpg"><img class="img-fluid" src="assets/img/اعلان%20تقوية%20ثالث%20ثانوي-01.jpg"></a></div>
+                    </div>
+                </div>
+            </section>
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اساسيات%20اول%20وثاني%20ثانوي-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/عرض%20خريجين%20الثانوية%20copy.jpg" width="427" height="284"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اعلان%20الدوام-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اعلان%20بدء%20الدوام.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/المدير%20الناجح-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/الطاقة%20الشمسية-01.jpg"></a></div>
+                    </div>
+                </div>
+            </section>
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/التأهيل%20الجامعي-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/السمنة%20والنحافة-01.jpg" width="427" height="284"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/البرنامج%20المكثفA4-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/التصميم%20الداخلي%201-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/التصميم%20الداخلي%20اونلاين-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/الوهم%20في%20التسويق%20الالكتروتي-01.jpg"></a></div>
+                    </div>
+                </div>
+            </section>
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/هندسة%20الطاقة%20الشمسية-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اعلان%20اوتوكاد-01.jpg" width="427" height="284"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اعلان%20الجرافيكس-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/صناعة%20البخور-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/الطباعة%20الحرارية-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/التاهيل%202-01.jpg"></a></div>
+                    </div>
+                </div>
+            </section>
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/التسويق-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/الفلاتر-01.jpg" width="427" height="284"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اللغة%20التركية-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/باراشور%204-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/اوتوكاد%202-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/باراشور-01.jpg"></a></div>
+                    </div>
+                </div>
+            </section>
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/باراشور%205-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/تأهيل%20القادة-01.jpg" width="427" height="284"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/توقع%20واربح2-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/ثالث%20ثانوي%203-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/دبلوم%20التصوير.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/دورة%20التصوير-01.jpg"></a></div>
+                    </div>
+                </div>
+            </section>
+            <section class="photo-gallery py-4 py-xl-5">
+                <div class="container">
+                    <div class="row gx-2 gy-2 row-cols-1 row-cols-md-2 row-cols-xl-3 photos" data-bss-baguettebox="">
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/عرض%20نوفمبر-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/لوميون-01.jpg" width="427" height="284"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/TOT-01-1.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"><img class="img-fluid" src="assets/img/TOT-01.jpg"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"></a></div>
+                        <div class="col item"><a href="https://cdn.bootstrapstudio.io/placeholders/1400x800.png"></a></div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer class="page-footer py-3 border-top">
+        <section class="photo-gallery py-4 py-xl-5"></section>
+        <div class="container my-4">
+            <div class="links" style="font-family: Cairo, sans-serif;"><a href="cv.html">من أنا</a><a href="https://wa.me/967774121095">تواصل معي</a><a href="projects-grid-cards.html">أعمالي</a></div>
+            <div class="social-icons"><a class="me-3" href="https://www.facebook.com/share/1EJipLLw5g/" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-facebook" style="background: #595b5c;color: rgb(237,127,43);"></i></a><a class="me-3" href="https://www.instagram.com/3yo__od" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-instagram" style="background: #595b5c;color: rgb(237,127,43);"></i></a><a class="me-3" href="https://wa.me/967774121095" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-whatsapp" style="background: #595b5c;color: rgb(237,127,43);"></i></a><a class="me-3" href="https://www.linkedin.com/in/yosuf-alnood-136a8532b/" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-linkedin" style="background: #595b5c;color: rgb(237,127,43);"></i></a><a class="me-3" href="https://www.youtube.com/@YosufAlnood" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-youtube" style="background: #595b5c;color: rgb(237,127,43);"></i></a><a class="me-3" href="https://pin.it/7D459fDLI" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-pinterest" style="background: #595b5c;color: rgb(237,127,43);"></i></a><a class="me-3" href="https://x.com/0yo__od" style="background: #595b5c;color: rgb(237,127,43);"><i class="icon ion-social-twitter"></i></a></div>
+        </div>
+    </footer>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/Lightbox-Gallery-baguetteBox.min.js"></script>
+    <script src="assets/js/Lightbox-Gallery.js"></script>
+    <script src="assets/js/pikaday.min.js"></script>
+    <script src="assets/js/theme.js"></script>
+</body>
+
+</html>
